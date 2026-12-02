@@ -427,6 +427,11 @@ mark {
   display: none;
 }
 
+.publication-media img.pub-figure {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
 .publication-media {
   position: relative;
   align-self: start;
@@ -475,7 +480,6 @@ mark {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .035em;
-  text-transform: uppercase;
 }
 
 .publication h3 {
