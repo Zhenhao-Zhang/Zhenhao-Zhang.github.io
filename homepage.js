@@ -54,7 +54,7 @@ const filterButtons = [...document.querySelectorAll('.filter button')];
 const sortButton = document.querySelector('.sort-control');
 const publicationStatus = document.querySelector('.publication-status');
 let currentPublicationFilter = 'selected';
-let sortByNewsDate = false;
+let sortByArxivDate = false;
 
 publications.forEach((publication, index) => {
   publication.dataset.originalOrder = String(index);
@@ -64,8 +64,17 @@ const updatePublications = () => {
   if (!publicationList) return;
 
   const orderedPublications = [...publications].sort((a, b) => {
-    if (sortByNewsDate) {
-      return b.dataset.newsDate.localeCompare(a.dataset.newsDate)
+    if (sortByArxivDate) {
+      const dateA = a.dataset.arxivDate || '';
+      const dateB = b.dataset.arxivDate || '';
+
+      if (!dateA && !dateB) {
+        return Number(a.dataset.originalOrder) - Number(b.dataset.originalOrder);
+      }
+      if (!dateA) return -1;
+      if (!dateB) return 1;
+
+      return dateB.localeCompare(dateA)
         || Number(a.dataset.originalOrder) - Number(b.dataset.originalOrder);
     }
 
@@ -100,16 +109,16 @@ filterButtons.forEach((button) => {
 });
 
 sortButton?.addEventListener('click', () => {
-  sortByNewsDate = !sortByNewsDate;
-  sortButton.classList.toggle('active', sortByNewsDate);
-  sortButton.setAttribute('aria-pressed', String(sortByNewsDate));
+  sortByArxivDate = !sortByArxivDate;
+  sortButton.classList.toggle('active', sortByArxivDate);
+  sortButton.setAttribute('aria-pressed', String(sortByArxivDate));
   sortButton.setAttribute(
     'aria-label',
-    sortByNewsDate ? 'Restore curated publication order' : 'Sort publications by newest first'
+    sortByArxivDate ? 'Restore curated publication order' : 'Sort publications by newest first'
   );
 
   const orderLabel = sortButton.querySelector('strong');
-  if (orderLabel) orderLabel.textContent = sortByNewsDate ? 'Newest' : 'Curated';
+  if (orderLabel) orderLabel.textContent = sortByArxivDate ? 'Newest' : 'Curated';
   updatePublications();
 });
 
